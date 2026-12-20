@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Know what a freelance job will cost you before you start.">
+  <title>Deposit Check</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><span aria-hidden="true">◒</span> Freelancer toolkit</p>
+      <h1>Deposit Check</h1>
+      <p class="intro">See whether the deposit covers your costs before you take the job.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel inputs" aria-labelledby="numbers">
+        <div class="sectionhead"><h2 id="numbers">Job details</h2><span>Ghana cedis</span></div>
+        <label for="quote">Job quote</label>
+        <span class="field"><span aria-hidden="true">GH₵</span><input id="quote" inputmode="decimal" maxlength="11" value="400" aria-describedby="quote-hint" autocomplete="off"></span>
+        <p class="hint" id="quote-hint">What the client will pay in total.</p>
+        <label for="costs">Upfront costs</label>
+        <span class="field"><span aria-hidden="true">GH₵</span><input id="costs" inputmode="decimal" maxlength="11" value="180" aria-describedby="costs-hint" autocomplete="off"></span>
+        <p class="hint" id="costs-hint">What you’ll pay before you can deliver.</p>
+        <label for="deposit">Proposed deposit</label>
+        <span class="field"><span aria-hidden="true">GH₵</span><input id="deposit" inputmode="decimal" maxlength="11" value="100" aria-describedby="deposit-hint" autocomplete="off"></span>
+        <p class="hint" id="deposit-hint">What the client would pay before you start.</p>
+        <button id="reset" type="button">Reset to example</button>
+      </section>
+      <section class="panel output" aria-labelledby="results">
+        <h2 id="results">Before you start</h2>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="hint" id="invalid" hidden>Enter valid amounts in all three fields to see your result.</p>
+          <div id="valid">
+            <div id="hero" class="hero short">
+              <p id="status">Cash you’d put in</p>
+              <strong id="amount">GH₵80</strong>
+              <p id="explain">This is what you’d have to cover yourself at the proposed deposit.</p>
+            </div>
+            <div class="bar" aria-hidden="true"><span id="fill"></span></div>
+            <p id="coverage" class="hint">GH₵100 proposed · GH₵180 in upfront costs</p>
+            <dl>
+              <div><dt>Deposit to cover upfront costs</dt><dd id="minimum">GH₵180</dd></div>
+              <div id="balance-row"><dt>Balance after that deposit</dt><dd id="balance">GH₵220</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div id="message">
+          <h3>What you can say to the client</h3>
+          <blockquote id="draft">To cover the upfront costs, I’ll need a deposit of GH₵180 before I start. That leaves GH₵220 to pay later.</blockquote>
+          <button id="copy" type="button">Copy message</button>
+          <span id="copy-status" class="hint" role="status"></span>
+        </div>
+      </section>
+    </div>
+    <footer>These numbers aren’t saved. Nothing is sent or charged.</footer>
+  </main>
+</body>
+</html>
